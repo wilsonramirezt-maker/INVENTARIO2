@@ -1,8 +1,8 @@
 // =========================================================================
 // 1. CONFIGURACIÓN DE SUPABASE (Pega aquí tu URL y ANON KEY cuando las tengas)
 // =========================================================================
-export const SUPABASE_URL = "";
-export const SUPABASE_ANON_KEY = "";
+export const SUPABASE_URL = "https://vuvhwsuhtedatngxhwsn.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_s6chGrK-UH3p34fzAaHibQ_DmWQ1HPs";
 
 export const usaSupabase = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
 export const sb = usaSupabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
