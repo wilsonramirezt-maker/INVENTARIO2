@@ -98,7 +98,7 @@ function importar(texto, grupo = "INVENTARIO") {
   const db = state.db;
   const lineas = leerCsv(texto);
   const idxCab = lineas.findIndex(r => r.some(h => ["serie", "serial"].includes(plano(h))));
-  if (idxCab === -1) return alert("Falta la columna "Serie". Usa la plantilla.");
+  if (idxCab === -1) return alert("Falta la columna \"Serie\". Usa la plantilla.");
   const cab = lineas[idxCab], filas = lineas.slice(idxCab + 1);
   const claves = cab.map(h => {
     const p = plano(h);
