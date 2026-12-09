@@ -83,7 +83,7 @@ export function pintarInventario() {
   $("resumen").textContent = `${inventario().length} equipos en inventario | Backup: ${db.equipos.filter(e => grupoDe(e) === "BACKUP").length} | Soporte: ${db.equipos.filter(e => grupoDe(e) === "SOPORTE").length}` + (db.equipos.some(e => e.demo) ? " | INCLUYE DATOS DE EJEMPLO" : "");
   $("ultimo").textContent = "Último respaldo: " + (db.respaldo || "ninguno") + (db.cambios ? " (hay cambios sin respaldar)" : "");
   $("aviso").hidden = (state.puedeGuardar && !db.cambios) || !esAdmin();
-  $("aviso").textContent = state.puedeGuardar ? "Hay cambios sin respaldar. Descarga el respaldo en "Importar y respaldo"." : "ATENCIÓN: este navegador no está guardando los datos. Descarga un respaldo antes de cerrar.";
+  $("aviso").textContent = state.puedeGuardar ? "Hay cambios sin respaldar. Descarga el respaldo en \"Importar y respaldo\"." : "ATENCIÓN: este navegador no está guardando los datos. Descarga un respaldo antes de cerrar.";
 }
 
 function filaEquipo(e, columnas) {
@@ -640,7 +640,7 @@ export function initInventario() {
 
   $("borrar").onclick = () => {
     if (!(esAdmin() && state.modoEdicion)) return;
-    if (!confirm("¿Eliminar este equipo? Si salió de servicio, es mejor marcarlo "DE BAJA".")) return;
+    if (!confirm("¿Eliminar este equipo? Si salió de servicio, es mejor marcarlo \"DE BAJA\".")) return;
     state.db.equipos = state.db.equipos.filter(x => x !== editando);
     cambio(editando.serial, "Equipo eliminado del inventario");
     guardar();
